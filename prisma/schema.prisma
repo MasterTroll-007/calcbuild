@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model CatalogItem {
+  id        String   @id @default(cuid())
+  name      String
+  unit      String   // m², m, ks, hod
+  unitPrice Float    // CZK
+  category  String   // zednictvi, elektro, instalaterstvi, malirstvi, podlahy, sadrokartony, bouraci
+  custom    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Client {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @default("")
+  phone     String   @default("")
+  address   String   @default("")
+  company   String   @default("")
+  ico       String   @default("")
+  notes     String   @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  quotes    Quote[]
+}
+
+model Quote {
+  id            String      @id @default(cuid())
+  number        String      @unique
+  clientId      String
+  client        Client      @relation(fields: [clientId], references: [id])
+  buildAddress  String      @default("")
+  description   String      @default("")
+  status        String      @default("koncept") // koncept, odeslano, schvaleno, zamitnuto
+  validDays     Int         @default(30)
+  notes         String      @default("")
+  vatEnabled    Boolean     @default(true)
+  vatRate       Float       @default(21)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  items         QuoteItem[]
+}
+
+model QuoteItem {
+  id        String @id @default(cuid())
+  quoteId   String
+  quote     Quote  @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  name      String
+  unit      String
+  quantity  Float
+  unitPrice Float
+  discount  Float  @default(0) // percentage
+  sortOrder Int    @default(0)
+}
+
+model Settings {
+  id              String @id @default("default")
+  companyName     String @default("")
+  ico             String @default("")
+  dic             String @default("")
+  address         String @default("")
+  bankAccount     String @default("")
+  phone           String @default("")
+  email           String @default("")
+  defaultValidity Int    @default(30)
+  defaultNotes    String @default("Cena je platná po dobu uvedenou na nabídce. V ceně nejsou zahrnuty materiálové vícepráce. Platební podmínky: 50% záloha, 50% po dokončení.")
+  vatPayer        Boolean @default(true)
+}
