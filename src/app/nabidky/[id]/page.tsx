@@ -510,7 +510,7 @@ export default function QuoteDetailPage({
                           Mezisoučet:
                         </TableCell>
                         <TableCell className="text-right font-semibold">
-                          {formatCZK(subtotal)} Kč
+                          {formatCZK(subtotal)}
                         </TableCell>
                         <TableCell />
                       </TableRow>
@@ -520,7 +520,7 @@ export default function QuoteDetailPage({
                             DPH {quote.vatRate} %:
                           </TableCell>
                           <TableCell className="text-right font-semibold">
-                            {formatCZK(vatAmount)} Kč
+                            {formatCZK(vatAmount)}
                           </TableCell>
                           <TableCell />
                         </TableRow>
@@ -530,7 +530,7 @@ export default function QuoteDetailPage({
                           Celkem{quote.vatEnabled ? " s DPH" : ""}:
                         </TableCell>
                         <TableCell className="text-right text-lg font-bold text-amber-600">
-                          {formatCZK(grandTotal)} Kč
+                          {formatCZK(grandTotal)}
                         </TableCell>
                         <TableCell />
                       </TableRow>
@@ -608,18 +608,18 @@ export default function QuoteDetailPage({
             <CardContent className="p-5 space-y-2">
               <div className="flex justify-between text-sm">
                 <span>Mezisoučet</span>
-                <span className="font-medium">{formatCZK(subtotal)} Kč</span>
+                <span className="font-medium">{formatCZK(subtotal)}</span>
               </div>
               {quote.vatEnabled && (
                 <div className="flex justify-between text-sm">
                   <span>DPH {quote.vatRate} %</span>
-                  <span className="font-medium">{formatCZK(vatAmount)} Kč</span>
+                  <span className="font-medium">{formatCZK(vatAmount)}</span>
                 </div>
               )}
               <Separator className="bg-amber-200" />
               <div className="flex justify-between text-xl font-bold">
                 <span>Celkem</span>
-                <span className="text-amber-700">{formatCZK(grandTotal)} Kč</span>
+                <span className="text-amber-700">{formatCZK(grandTotal)}</span>
               </div>
             </CardContent>
           </Card>
@@ -666,7 +666,7 @@ export default function QuoteDetailPage({
                       </div>
                       <div className="flex items-center gap-3">
                         <span className="font-semibold text-sm">
-                          {formatCZK(item.unitPrice)} Kč/{item.unit}
+                          {formatCZK(item.unitPrice)}/{item.unit}
                         </span>
                         <Plus className="h-4 w-4 text-amber-500" />
                       </div>
@@ -917,12 +917,12 @@ function QuoteItemRow({
       <TableCell className="font-medium">{item.name}</TableCell>
       <TableCell>{item.unit}</TableCell>
       <TableCell>{item.quantity}</TableCell>
-      <TableCell>{formatCZK(item.unitPrice)} Kč</TableCell>
+      <TableCell>{formatCZK(item.unitPrice)}</TableCell>
       <TableCell>
         {item.discount > 0 ? `${item.discount} %` : "-"}
       </TableCell>
       <TableCell className="text-right font-semibold">
-        {formatCZK(lineTotal)} Kč
+        {formatCZK(lineTotal)}
       </TableCell>
       <TableCell>
         <Button

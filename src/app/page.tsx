@@ -228,7 +228,7 @@ export default function DashboardPage() {
                       {STATUS_LABELS[q.status]}
                     </Badge>
                     <span className="font-semibold min-w-[100px] text-right">
-                      {formatCZK(q.total)} Kč
+                      {formatCZK(q.total)}
                     </span>
                     <span className="text-xs text-muted-foreground min-w-[80px] text-right">
                       {formatDate(q.createdAt)}

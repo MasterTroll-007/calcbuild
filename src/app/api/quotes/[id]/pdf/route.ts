@@ -89,10 +89,10 @@ export async function GET(
         <td style="padding: 8px 12px; border-bottom: 1px solid #e5e5e5; text-align: center;">${safeNum(i + 1)}</td>
         <td style="padding: 8px 12px; border-bottom: 1px solid #e5e5e5;">${itemName}</td>
         <td style="padding: 8px 12px; border-bottom: 1px solid #e5e5e5; text-align: center;">${itemUnit}</td>
-        <td style="padding: 8px 12px; border-bottom: 1px solid #e5e5e5; text-align: right;">${formatCZK(item.quantity)}</td>
-        <td style="padding: 8px 12px; border-bottom: 1px solid #e5e5e5; text-align: right;">${formatCZK(item.unitPrice)} Kč</td>
+        <td style="padding: 8px 12px; border-bottom: 1px solid #e5e5e5; text-align: right;">${safeNum(item.quantity)}</td>
+        <td style="padding: 8px 12px; border-bottom: 1px solid #e5e5e5; text-align: right;">${formatCZK(item.unitPrice)}</td>
         <td style="padding: 8px 12px; border-bottom: 1px solid #e5e5e5; text-align: center;">${item.discount > 0 ? safeNum(item.discount) + " %" : "-"}</td>
-        <td style="padding: 8px 12px; border-bottom: 1px solid #e5e5e5; text-align: right; font-weight: 500;">${formatCZK(lineTotal)} Kč</td>
+        <td style="padding: 8px 12px; border-bottom: 1px solid #e5e5e5; text-align: right; font-weight: 500;">${formatCZK(lineTotal)}</td>
       </tr>`;
       })
       .join("");
@@ -208,19 +208,19 @@ export async function GET(
   <div class="totals">
     <div class="total-row">
       <span>Mezisoučet:</span>
-      <span>${formatCZK(subtotal)} Kč</span>
+      <span>${formatCZK(subtotal)}</span>
     </div>
     ${
       quote.vatEnabled
         ? `<div class="total-row">
         <span>DPH ${safeNum(quote.vatRate)} %:</span>
-        <span>${formatCZK(vatAmount)} Kč</span>
+        <span>${formatCZK(vatAmount)}</span>
       </div>`
         : ""
     }
     <div class="total-row grand">
       <span>Celkem${quote.vatEnabled ? " s DPH" : ""}:</span>
-      <span>${formatCZK(grandTotal)} Kč</span>
+      <span>${formatCZK(grandTotal)}</span>
     </div>
   </div>
 

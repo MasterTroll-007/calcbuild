@@ -261,7 +261,7 @@ export default function CenikPage() {
                       </TableCell>
                       <TableCell>{item.unit}</TableCell>
                       <TableCell className="text-right font-semibold">
-                        {formatCZK(item.unitPrice)} Kč
+                        {formatCZK(item.unitPrice)}
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-1">

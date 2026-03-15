@@ -202,7 +202,7 @@ export default function NabidkyPage() {
                       </div>
                       <div className="text-right">
                         <p className="font-semibold text-lg">
-                          {formatCZK(total)} Kč
+                          {formatCZK(total)}
                         </p>
                         <p className="text-xs text-muted-foreground">
                           {formatDate(q.createdAt)}
